@@ -188,3 +188,47 @@ export async function getCurrentMeeting(): Promise<
 
   return mapMeeting(rows[0] as unknown as MeetingRow);
 }
+
+// ---------- Mutations (Week 04) ----------
+export type MeetingInput = Omit<SacramentMeeting, "id" | "wardBusiness">;
+
+export async function createMeeting(m: MeetingInput): Promise<void> {
+  await sql`
+    INSERT INTO meetings (
+      date, meeting_type, presiding, conducting, announcements,
+      opening_hymn, opening_prayer, ward_business, stake_business,
+      sacrament_hymn, speakers, closing_hymn, closing_prayer
+    ) VALUES (
+      ${m.date}::date, ${m.meetingType}, ${m.presiding}, ${m.conducting},
+      ${JSON.stringify(m.announcements)}::jsonb,
+      ${JSON.stringify(m.openingHymn)}::jsonb, ${m.openingPrayer},
+      '[]'::jsonb, ${m.stakeBusiness},
+      ${JSON.stringify(m.sacramentHymn)}::jsonb,
+      ${JSON.stringify(m.speakers)}::jsonb,
+      ${JSON.stringify(m.closingHymn)}::jsonb, ${m.closingPrayer}
+    )
+  `;
+}
+
+export async function updateMeeting(id: number, m: MeetingInput): Promise<void> {
+  await sql`
+    UPDATE meetings SET
+      date = ${m.date}::date,
+      meeting_type = ${m.meetingType},
+      presiding = ${m.presiding},
+      conducting = ${m.conducting},
+      announcements = ${JSON.stringify(m.announcements)}::jsonb,
+      opening_hymn = ${JSON.stringify(m.openingHymn)}::jsonb,
+      opening_prayer = ${m.openingPrayer},
+      stake_business = ${m.stakeBusiness},
+      sacrament_hymn = ${JSON.stringify(m.sacramentHymn)}::jsonb,
+      speakers = ${JSON.stringify(m.speakers)}::jsonb,
+      closing_hymn = ${JSON.stringify(m.closingHymn)}::jsonb,
+      closing_prayer = ${m.closingPrayer}
+    WHERE id = ${id}
+  `;
+}
+
+export async function deleteMeeting(id: number): Promise<void> {
+  await sql`DELETE FROM meetings WHERE id = ${id}`;
+}

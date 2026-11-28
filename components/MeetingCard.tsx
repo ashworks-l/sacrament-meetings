@@ -1,6 +1,6 @@
-
-import Link from "next/link";
+﻿import Link from "next/link";
 import type { SacramentMeeting } from "@/lib/types";
+import DeleteMeetingButton from "@/components/DeleteMeetingButton";
 
 interface MeetingCardProps {
   meeting: SacramentMeeting;
@@ -40,12 +40,26 @@ export default function MeetingCard({ meeting }: MeetingCardProps) {
         </p>
       </div>
 
-      <Link
-        href={`/meetings/${meeting.id}`}
-        className="mt-5 inline-block rounded-lg bg-blue-800 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-900"
-      >
-        View Meeting Details
-      </Link>
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        <Link
+          href={`/meetings/${meeting.id}`}
+          className="rounded-lg bg-blue-800 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-900"
+        >
+          View Meeting Details
+        </Link>
+
+        <Link
+          href={`/meetings/${meeting.id}/edit`}
+          className="rounded-lg border border-gray-300 px-5 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-100"
+        >
+          Edit
+        </Link>
+
+        <DeleteMeetingButton
+          id={meeting.id}
+          label={meeting.date}
+        />
+      </div>
     </article>
   );
 }
