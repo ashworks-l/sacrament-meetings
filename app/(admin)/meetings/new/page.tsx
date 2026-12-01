@@ -1,14 +1,11 @@
-﻿
+﻿import MeetingForm from '@/components/MeetingForm';
+import { createMeeting } from '@/lib/actions';
+
 export default function NewMeetingPage() {
   return (
-    <section>
-      <h2 className="text-xl font-bold">
-        Create Meeting — Coming in Week 04
-      </h2>
-
-      <p className="mt-3 text-gray-600">
-        Meeting creation functionality will be implemented in Week 04.
-      </p>
-    </section>
+    <main>
+      <h1>Nueva reunión sacramental</h1>
+      <MeetingForm action={createMeeting} submitLabel="Crear reunión" />
+    </main>
   );
 }
