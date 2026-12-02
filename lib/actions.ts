@@ -1,6 +1,7 @@
 ﻿'use server';
 
 import { z } from 'zod';
+import { auth } from '@/auth';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import {
@@ -128,6 +129,9 @@ export async function createMeeting(
   prevState: State,
   formData: FormData
 ): Promise<State> {
+  const session = await auth();
+  if (!session?.user) throw new Error('No autorizado.');
+
   const result = parseForm(formData);
 
   if (!result.ok) return result.state;
@@ -148,6 +152,9 @@ export async function updateMeeting(
   prevState: State,
   formData: FormData
 ): Promise<State> {
+  const session = await auth();
+  if (!session?.user) throw new Error('No autorizado.');
+
   const result = parseForm(formData);
 
   if (!result.ok) return result.state;
@@ -164,6 +171,8 @@ export async function updateMeeting(
 }
 
 export async function deleteMeeting(id: number) {
+  const session = await auth();
+  if (!session?.user) throw new Error('No autorizado.');
   try {
     await dbDeleteMeeting(id);
   } catch (error) {
@@ -174,3 +183,5 @@ export async function deleteMeeting(id: number) {
   revalidatePath('/meetings');
   redirect('/meetings');
 }
+
+
